@@ -1,0 +1,3 @@
+# AstrBot plugin dependencies
+# Core deps (astrbot api) are provided by the framework.
+# No extra dependencies required — uses asyncio (stdlib) for scheduling.

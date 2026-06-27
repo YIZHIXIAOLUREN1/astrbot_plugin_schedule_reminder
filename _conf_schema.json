@@ -1,0 +1,76 @@
+{
+  "reminder_check_interval_seconds": {
+    "description": "提醒扫描间隔（秒）",
+    "type": "int",
+    "default": 60,
+    "hint": "每隔多少秒检查一次是否有需要推送的提醒。高频场景可降至30s。"
+  },
+  "quiet_hours_start": {
+    "description": "静默开始时间（时）",
+    "type": "int",
+    "default": 23,
+    "hint": "此时起不推送提醒"
+  },
+  "quiet_hours_end": {
+    "description": "静默结束时间（时）",
+    "type": "int",
+    "default": 7,
+    "hint": "此时起恢复推送"
+  },
+  "default_advance_minutes": {
+    "description": "默认提前提醒分钟数（兜底用）",
+    "type": "int",
+    "default": 30,
+    "hint": "当 LLM 无法推断出 duration 等关键信息时，使用此默认提前量"
+  },
+  "min_reminder_gap_minutes": {
+    "description": "同一日程最小提醒间隔（分钟）",
+    "type": "int",
+    "default": 5,
+    "hint": "同一日程两次提醒之间的最短间隔，防止重复推送"
+  },
+  "default_query_top_n": {
+    "description": "查询命令默认返回前 N 条",
+    "type": "int",
+    "default": 5,
+    "hint": "/top 命令未指定数量时的默认值"
+  },
+  "weight_importance": {
+    "description": "重要性权重系数",
+    "type": "float",
+    "default": 0.30,
+    "hint": "6个维度权重系数之和应为1.0"
+  },
+  "weight_urgency": {
+    "description": "紧急度权重系数",
+    "type": "float",
+    "default": 0.25
+  },
+  "weight_irreversibility": {
+    "description": "不可逆性权重系数",
+    "type": "float",
+    "default": 0.20
+  },
+  "weight_prep_cost": {
+    "description": "准备成本权重系数",
+    "type": "float",
+    "default": 0.10
+  },
+  "weight_dependency": {
+    "description": "他人依赖权重系数",
+    "type": "float",
+    "default": 0.10
+  },
+  "weight_flexibility": {
+    "description": "弹性权重系数",
+    "type": "float",
+    "default": 0.05
+  },
+  "penalty_decay_mode": {
+    "description": "动态 penalty 衰减模式",
+    "type": "string",
+    "options": ["inverse", "sqrt_inverse", "exponential"],
+    "default": "inverse",
+    "hint": "inverse=1/(1+slack); sqrt_inverse=1/(1+√slack); exponential=e^(-slack)"
+  }
+}
